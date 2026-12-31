@@ -6,9 +6,9 @@ authors = [{ name = "Reuben Brasher", email = "rkbrasher@gmail.com" }]
 license = "MIT"
 readme = "README.md"
 # Upper bound is required: Poetry cannot resolve dependencies that cap
-# themselves at <4.0 against an unbounded range. Equivalent to the old
-# Poetry-style `python = "^3.11"`.
-requires-python = ">=3.11,<4.0"
+# themselves at <4.0 against an unbounded range. The floor is 3.11.5, not 3.11:
+# soupsieve 3 and later (the versions without known vulnerabilities) require it.
+requires-python = ">=3.11.5,<4.0"
 dependencies = []
 
 [tool.poetry]
@@ -19,10 +19,10 @@ packages = [{ include = "template" }]
 include = ["README.md"]
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.1.1"
-coverage = "^7.16.0"
-ruff = "^0.16.7"
-vulture = "^2.16"
+pytest = "^9.2.0"
+coverage = "^7.18.1"
+ruff = "^0.17.8"
+vulture = "^2.17"
 deptry = "^0.25.1"
 
 # Optional: NOT installed by a plain `poetry install`.
@@ -32,7 +32,7 @@ optional = true
 
 [tool.poetry.group.notebook.dependencies]
 jupyter = "^1.1.1"
-jupyterlab = "^4.6.3"
+jupyterlab = "^4.7.0"
 matplotlib = "^3.11.2"
 seaborn = "^0.13.2"
 
