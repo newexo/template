@@ -1,6 +1,6 @@
 # Template
 
-This repository provides a minimal, opinionated starting point for creating new Python packages managed with Poetry. Its primary purpose is to offer a clean, lightweight structure that can be copied and adapted when beginning a new project, so that common configuration and layout decisions do not need to be repeated each time. The project defines a single top-level Python package named `template`, along with a corresponding `pyproject.toml` file that records package metadata, runtime requirements and development dependencies, and a small set of auxiliary files (such as data and test resources) intended to illustrate how such assets can be bundled with a package.
+This repository provides a minimal, opinionated starting point for creating new Python packages managed with Poetry. Its primary purpose is to offer a clean, lightweight structure that can be copied and adapted when beginning a new project, so that common configuration and layout decisions do not need to be repeated each time. The project defines a single top-level Python package named `template`, along with a corresponding `pyproject.toml` file that records package metadata, runtime requirements and development dependencies, and a small set of auxiliary files: a repository-level `data/` directory, kept outside the package so that its contents are never distributed, and test resources inside the package's tests.
 
 The repository is designed to support a typical modern Python workflow in which Poetry handles dependency management and packaging. It provides a dev group for testing and code quality (Pytest, Ruff, coverage, Vulture, deptry), installed by default, and an optional notebook group for interactive development and visualization (Jupyter, Matplotlib, Seaborn). It is not intended as a functional library in its own right; instead, it serves as a scaffold that can be renamed, extended and customized to match the needs of a specific project, ensuring that new packages begin from a consistent and well-structured baseline.
 
@@ -160,7 +160,7 @@ The project uses a standard layout for a Poetry-based Python package. The top-le
             test_version.py
             test_data/
                 ...
-    data/                     # Repository-level data; sdist only, never a wheel
+    data/                     # Repository-level data; never distributed
     notebooks/                # Jupyter notebooks for exploration or documentation
     scripts/                  # Development tooling and entry-point scripts
         import_boundaries.py
@@ -202,24 +202,23 @@ This ensures that the metadata lookup succeeds after renaming and that the packa
 
 ## Directory Resolution Utilities
 
-The template includes a module named `directories.py` that centralizes the logic for resolving absolute paths to important project locations. Rather than assembling paths manually or relying on assumptions about the current working directory, the module provides functions that locate the package directory, the project root, the data directories and the test directories. Each function returns a `pathlib.Path` — either the directory itself, or a fully qualified path when given a filename.
+The template includes a module named `directories.py` that centralizes the logic for resolving absolute paths to important project locations. Rather than assembling paths manually or relying on assumptions about the current working directory, the module provides functions that locate the package directory, the project root, the data directory and the test directories. Each function returns a `pathlib.Path` — either the directory itself, or a fully qualified path when given a filename.
 
-### Two kinds of data directory
+### The data directory
 
-Where data belongs depends on the project, so the module addresses both cases
-and neither is the default:
+`directories.data()` resolves to the repository-level `data/` directory. It is
+the one place for data used by machine learning training pipelines and models:
+datasets, intermediate files, trained models and other generated output.
 
-| Function | Resolves to | Ships in a wheel | Use for |
-|---|---|---|---|
-| `directories.data()` | `<repo>/data/` | No | Data that must never be packaged: large files, private material, generated output |
-| `directories.package_data()` | `<package>/data/` | Yes | Reference data that belongs to the library and must be readable after installation |
+The point of the convention is that code never needs to know where it is
+running from. A notebook or script anywhere in the repository imports the
+package and calls `directories.data()`, so it can be moved without updating any
+paths.
 
-Poetry copies only files inside the package directory into a wheel. A repository-level
-`data/` directory can reach a source distribution through `include` in
-`pyproject.toml`, but never a wheel. Consequently `directories.data()` and
-`directories.base()` are meaningful in a source checkout and not in an installed
-package; if your code must read its data after `pip install`, put that data in
-`<package>/data/` and reach it with `directories.package_data()`.
+`data/` sits outside the package directory on purpose: it holds data that must
+not end up in a wheel by accident. By default Poetry puts only the package
+directory into a wheel, so `data()` and `base()` are meaningful in a source
+checkout, not in an installed package.
 
 ### Example Usage
 

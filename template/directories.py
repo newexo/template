@@ -20,10 +20,6 @@ def data(filename=None):
     return qualifyname(base("data"), filename)
 
 
-def package_data(filename=None):
-    return qualifyname(code("data"), filename)
-
-
 def tests(filename=None):
     return qualifyname(code("tests"), filename)
 
