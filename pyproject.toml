@@ -13,11 +13,10 @@ dependencies = []
 
 [tool.poetry]
 packages = [{ include = "template" }]
-# Non-package paths reach the SOURCE DISTRIBUTION only. Poetry does not copy
-# files from outside the package directory into a wheel, so data/ and README.md
-# ship in the sdist and nowhere else. Anything that must be importable from an
-# installed wheel has to live inside template/ (see directories.package_data).
-include = ["data/*", "README.md"]
+# `include` adds files to the source distribution only, unless a format is given.
+# data/ is deliberately absent: it holds data that must never be distributed,
+# in a wheel or an sdist.
+include = ["README.md"]
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.1.1"

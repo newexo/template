@@ -25,10 +25,6 @@ class TestDirectories:
         assert isinstance(directories.code(), Path)
         assert isinstance(directories.code("__init__.py"), Path)
 
-    def test_package_data_resolves_inside_the_package(self):
-        assert directories.package_data() == directories.code("data")
-        assert directories.package_data("x.csv") == directories.code("data") / "x.csv"
-
     def test_data_resolves_at_the_repository_root(self):
         assert directories.data() == directories.base("data")
 
