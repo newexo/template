@@ -166,7 +166,6 @@ The project uses a standard layout for a Poetry-based Python package. The top-le
         import_boundaries.py
     .github/
         workflows/            # Continuous integration
-        dependabot.yml        # Automated dependency updates
     pyproject.toml            # Project metadata, dependencies and tool config
     poetry.lock               # Dependency lockfile
     Makefile                  # Commands for formatting, linting, testing and coverage
@@ -392,8 +391,8 @@ make test-wheel
 This builds a wheel, installs it into a throwaway virtualenv, and runs
 `pytest --pyargs <PACKAGE_NAME>.tests` from outside the repository. Tests that
 assert on repository layout (`base()`, `data()`) detect that they are not running
-from a checkout and skip. Continuous integration runs this on every push, which
-catches packaging mistakes that a source-tree test run cannot see.
+from a checkout and skip. Continuous integration runs this on every pull request,
+which catches packaging mistakes that a source-tree test run cannot see.
 
 ## Dead Code and Dependency Hygiene
 
